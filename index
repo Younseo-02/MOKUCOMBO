@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モクコンボ</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #4A2C24; --cream: #F5EFE6; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  font-family: 'Meiryo UI', 'Meiryo', sans-serif;
+  font-weight: 700;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* INTRO */
+#intro {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  z-index: 100; cursor: pointer;
+  transition: opacity 1.1s ease;
+}
+#intro.hide { opacity: 0; pointer-events: none; }
+
+.logo-row {
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+}
+
+/* 각 조각이 개별적으로 빙글 돌면서 등장 */
+.logo-piece {
+  opacity: 0;
+  animation: none;
+}
+.logo-piece.spin {
+  opacity: 1;
+  animation: spinIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes spinIn {
+  from { opacity: 0; transform: rotate(-270deg) scale(0.3); }
+  to   { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+.logo-text {
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  color: var(--cream); font-size: 0.95rem; letter-spacing: 0.35em;
+}
+.logo-text.show { opacity: 1; transform: translateY(0); }
+
+.tap-hint {
+  position: absolute; bottom: 2.8rem;
+  opacity: 0; color: rgba(245,239,230,0.4);
+  font-size: 0.72rem; letter-spacing: 0.22em; font-weight: 400;
+  transition: opacity 0.6s ease;
+}
+.tap-hint.show { opacity: 1; animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+/* MAIN */
+#main {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.8rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.1s ease 0.3s;
+  cursor: pointer;
+}
+#main.show { opacity: 1; pointer-events: all; }
+
+.top-logo { opacity: 0.7; }
+
+.card-wrap { width: min(780px, 90vw); }
+.card-wrap svg { display: block; width: 100%; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-wrap.animate { animation: cardIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+.bottom-row { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.nav-count { color: rgba(245,239,230,0.5); font-size: 0.78rem; letter-spacing: 0.18em; font-weight: 400; }
+.tap-to-next { color: rgba(245,239,230,0.28); font-size: 0.68rem; letter-spacing: 0.18em; font-weight: 400; }
+
+/* DONE */
+#done {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  opacity: 0; pointer-events: none; transition: opacity 1.1s ease;
+}
+#done.show { opacity: 1; pointer-events: all; }
+.done-text { color: var(--cream); font-size: 1rem; letter-spacing: 0.25em; opacity: 0.8; }
+.restart-btn {
+  background: none; border: 1.5px solid rgba(245,239,230,0.35);
+  color: rgba(245,239,230,0.7); padding: 0.65rem 2rem; border-radius: 40px;
+  font-family: 'Meiryo UI', 'Meiryo', sans-serif;
+  font-size: 0.8rem; letter-spacing: 0.2em; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.restart-btn:hover { border-color: rgba(245,239,230,0.7); color: var(--cream); }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="logo-row">
+    <div class="logo-piece" id="p0">
+      <svg width="68" height="68" viewBox="139 32 129 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M251.463 95.476C261.129 89.4027 267.529 78.6275 267.529 66.3829C267.529 47.3792 252.149 32 233.144 32C220.343 32 209.175 39.0202 203.265 49.4037C197.354 38.9876 186.186 32 173.385 32C154.38 32 139 47.3792 139 66.3829C139 78.6275 145.433 89.4027 155.066 95.476C145.4 101.549 139 112.292 139 124.569C139 143.573 154.38 158.952 173.385 158.952C186.186 158.952 197.354 151.932 203.265 141.548C209.175 151.932 220.343 158.952 233.144 158.952C252.149 158.952 267.529 143.573 267.529 124.569C267.529 112.325 261.096 101.549 251.463 95.476Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-piece" id="p1">
+      <svg width="68" height="68" viewBox="294 32 127 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M420.484 32.6204H294.829V158.266H420.484V32.6204Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-piece" id="p2">
+      <svg width="68" height="68" viewBox="447 32 126 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M509.828 158.201C544.49 158.201 572.59 130.104 572.59 95.4434C572.59 60.7833 544.49 32.6857 509.828 32.6857C475.165 32.6857 447.065 60.7833 447.065 95.4434C447.065 130.104 475.165 158.201 509.828 158.201Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-piece" id="p3">
+      <svg width="68" height="68" viewBox="598 32 127 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M703.536 95.4434C703.536 66.3829 712.254 41.6977 724.304 33.0775V32.751H598.779V32.9143C611.514 40.6529 620.886 66.0563 620.886 96.1944C620.886 126.332 612.363 149.385 600.51 158.299H724.304V157.842C712.254 149.189 703.536 124.537 703.536 95.476V95.4434Z" fill="white"/>
+      </svg>
+    </div>
+  </div>
+  <div class="logo-text" id="logo-text">モクコンボ</div>
+  <div class="tap-hint" id="tap-hint">tap to start</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="top-logo">
+    <svg width="110" height="24" viewBox="0 0 863 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M251.463 95.476C261.129 89.4027 267.529 78.6275 267.529 66.3829C267.529 47.3792 252.149 32 233.144 32C220.343 32 209.175 39.0202 203.265 49.4037C197.354 38.9876 186.186 32 173.385 32C154.38 32 139 47.3792 139 66.3829C139 78.6275 145.433 89.4027 155.066 95.476C145.4 101.549 139 112.292 139 124.569C139 143.573 154.38 158.952 173.385 158.952C186.186 158.952 197.354 151.932 203.265 141.548C209.175 151.932 220.343 158.952 233.144 158.952C252.149 158.952 267.529 143.573 267.529 124.569C267.529 112.325 261.096 101.549 251.463 95.476Z" fill="#F5EFE6"/>
+      <path d="M420.484 32.6204H294.829V158.266H420.484V32.6204Z" fill="#F5EFE6"/>
+      <path d="M509.828 158.201C544.49 158.201 572.59 130.104 572.59 95.4434C572.59 60.7833 544.49 32.6857 509.828 32.6857C475.165 32.6857 447.065 60.7833 447.065 95.4434C447.065 130.104 475.165 158.201 509.828 158.201Z" fill="#F5EFE6"/>
+      <path d="M703.536 95.4434C703.536 66.3829 712.254 41.6977 724.304 33.0775V32.751H598.779V32.9143C611.514 40.6529 620.886 66.0563 620.886 96.1944C620.886 126.332 612.363 149.385 600.51 158.299H724.304V157.842C712.254 149.189 703.536 124.537 703.536 95.476V95.4434Z" fill="#F5EFE6"/>
+    </svg>
+  </div>
+  <div class="card-wrap" id="card-wrap"></div>
+  <div class="bottom-row">
+    <div class="nav-count" id="count">1 / 30</div>
+    <div class="tap-to-next" id="tap-label">tap to next</div>
+  </div>
+</div>
+
+<!-- DONE -->
+<div id="done">
+  <svg width="72" height="72" viewBox="139 32 129 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M251.463 95.476C261.129 89.4027 267.529 78.6275 267.529 66.3829C267.529 47.3792 252.149 32 233.144 32C220.343 32 209.175 39.0202 203.265 49.4037C197.354 38.9876 186.186 32 173.385 32C154.38 32 139 47.3792 139 66.3829C139 78.6275 145.433 89.4027 155.066 95.476C145.4 101.549 139 112.292 139 124.569C139 143.573 154.38 158.952 173.385 158.952C186.186 158.952 197.354 151.932 203.265 141.548C209.175 151.932 220.343 158.952 233.144 158.952C252.149 158.952 267.529 143.573 267.529 124.569C267.529 112.325 261.096 101.549 251.463 95.476Z" fill="#F5EFE6" opacity="0.5"/>
+  </svg>
+  <div class="done-text">おわり</div>
+  <button class="restart-btn" id="restart-btn">もう一度</button>
+</div>
+
+<script>
+var DARK = '#4B312B';
+var RED  = '#82271F';
+var WHITE = '#ffffff';
+var COLORS = [DARK, RED, WHITE];
+
+function rnd() { return COLORS[Math.floor(Math.random() * COLORS.length)]; }
+function sk(c) { return c === WHITE ? 'stroke="#4B312B" stroke-width="2" stroke-miterlimit="10"' : ''; }
+
+function makeCardSVG(d) {
+  // transform="scale(-1,1) translate(-890,0)" 으로 전체 좌우 반전
+  return '<svg viewBox="0 0 890 558" fill="none" xmlns="http://www.w3.org/2000/svg">'
+  + '<path d="M853.582 1.48822H36.4574C17.1435 1.48822 1.48645 17.1637 1.48645 36.5003V521.539C1.48645 540.875 17.1435 556.551 36.4574 556.551H853.582C872.896 556.551 888.553 540.875 888.553 521.539V36.5003C888.553 17.1637 872.896 1.48822 853.582 1.48822Z" fill="white" stroke="#4B312B" stroke-width="4" stroke-miterlimit="10"/>'
+  + '<g transform="scale(-1,1) translate(-890,0)">'
+  + '<path d="M215.694 407.808C229.189 399.31 238.147 384.271 238.147 367.118C238.147 340.565 216.632 319.025 190.111 319.025C172.234 319.025 156.626 328.816 148.333 343.345C140.08 328.816 124.472 319.025 106.556 319.025C80.0342 319.025 58.5197 340.565 58.5197 367.118C58.5197 384.271 67.4775 399.31 80.9731 407.808C67.4775 416.307 58.5197 431.346 58.5197 448.499C58.5197 475.052 80.0342 496.592 106.556 496.592C124.433 496.592 140.04 486.801 148.333 472.271C156.587 486.801 172.195 496.592 190.111 496.592C216.632 496.592 238.147 475.052 238.147 448.499C238.147 431.346 229.189 416.307 215.694 407.808Z" fill="' + d.clover2 + '" ' + sk(d.clover2) + '/>'
+  + '<path d="M215.694 149.33C229.189 140.832 238.147 125.793 238.147 108.639C238.147 82.0865 216.632 60.5466 190.111 60.5466C172.234 60.5466 156.626 70.3374 148.333 84.8671C140.08 70.3374 124.472 60.5466 106.556 60.5466C80.0342 60.5466 58.5197 82.0865 58.5197 108.639C58.5197 125.793 67.4775 140.832 80.9731 149.33C67.4775 157.828 58.5197 172.867 58.5197 190.021C58.5197 216.574 80.0342 238.113 106.556 238.113C124.433 238.113 140.04 228.323 148.333 213.793C156.587 228.323 172.195 238.113 190.111 238.113C216.632 238.113 238.147 216.574 238.147 190.021C238.147 172.867 229.189 157.828 215.694 149.33Z" fill="' + d.clover1 + '" ' + sk(d.clover1) + '/>'
+  + '<path d="M444.844 62.2306H337.349V169.852H444.844V62.2306Z" fill="' + d.rect1 + '" ' + sk(d.rect1) + '/>'
+  + '<path d="M628.844 62.2306H521.349V169.852H628.844V62.2306Z" fill="' + d.rect2 + '" ' + sk(d.rect2) + '/>'
+  + '<path d="M391.565 278.334C421.249 278.334 445.313 254.242 445.313 224.524C445.313 194.805 421.249 170.713 391.565 170.713C361.882 170.713 337.818 194.805 337.818 224.524C337.818 254.242 361.882 278.334 391.565 278.334Z" fill="' + d.circle1 + '" ' + sk(d.circle1) + '/>'
+  + '<path d="M575.565 278.334C605.249 278.334 629.313 254.242 629.313 224.524C629.313 194.805 605.249 170.713 575.565 170.713C545.882 170.713 521.818 194.805 521.818 224.524C521.818 254.242 545.882 278.334 575.565 278.334Z" fill="' + d.circle2 + '" ' + sk(d.circle2) + '/>'
+  + '<path d="M425.449 332.961C425.449 308.429 432.817 287.599 443 280.27V280H337V280.154C347.762 286.673 355.67 308.12 355.67 333.579C355.67 359.037 348.495 378.478 338.466 386H443V385.614C432.817 378.324 425.449 357.494 425.449 332.923V332.961Z" fill="' + d.hg1 + '" ' + sk(d.hg1) + '/>'
+  + '<path d="M609.449 332.961C609.449 308.429 616.817 287.599 627 280.27V280H521V280.154C531.762 286.673 539.67 308.12 539.67 333.579C539.67 359.037 532.495 378.478 522.466 386H627V385.614C616.817 378.324 609.449 357.494 609.449 332.923V332.961Z" fill="' + d.hg2 + '" ' + sk(d.hg2) + '/>'
+  + '<path d="M795.375 332.301C795.375 307.393 802.846 286.245 813.173 278.804V278.53H705.679V278.687C716.592 285.305 724.612 307.08 724.612 332.928C724.612 358.776 717.336 378.514 707.165 386.151H813.173V385.759C802.846 378.358 795.375 357.209 795.375 332.262V332.301Z" fill="' + d.hg3 + '" ' + sk(d.hg3) + '/>'
+  + '<path d="M444.844 387.287H337.349V494.908H444.844V387.287Z" fill="' + d.rect3 + '" ' + sk(d.rect3) + '/>'
+  + '<path d="M628.844 387.287H521.349V494.908H628.844V387.287Z" fill="' + d.rect4 + '" ' + sk(d.rect4) + '/>'
+  + '<path d="M795.375 112.986C795.375 88.0785 802.846 66.9302 813.173 59.4892V59.2151H705.679V59.3717C716.592 65.9903 724.612 87.7652 724.612 113.613C724.612 139.461 717.336 159.199 707.165 166.836H813.173V166.444C802.846 159.043 795.375 137.894 795.375 112.947V112.986Z" fill="' + d.hg4 + '" ' + sk(d.hg4) + '/>'
+  + '<path d="M759.269 497.649C788.953 497.649 813.017 473.557 813.017 443.839C813.017 414.12 788.953 390.028 759.269 390.028C729.586 390.028 705.522 414.12 705.522 443.839C705.522 473.557 729.586 497.649 759.269 497.649Z" fill="' + d.circle4 + '" ' + sk(d.circle4) + '/>'
+  + '<path d="M759.269 278.334C788.953 278.334 813.017 254.242 813.017 224.524C813.017 194.805 788.953 170.713 759.269 170.713C729.586 170.713 705.522 194.805 705.522 224.524C705.522 254.242 729.586 278.334 759.269 278.334Z" fill="' + d.circle3 + '" ' + sk(d.circle3) + '/>'
+  + '</g></svg>';
+}
+
+function genCard() {
+  return {
+    clover1: rnd(), clover2: rnd(),
+    rect1: rnd(), rect2: rnd(), rect3: rnd(), rect4: rnd(),
+    circle1: rnd(), circle2: rnd(), circle3: rnd(), circle4: rnd(),
+    hg1: rnd(), hg2: rnd(), hg3: rnd(), hg4: rnd()
+  };
+}
+
+var TOTAL = 30;
+var cards = Array.from({length: TOTAL}, genCard);
+var cur = 0;
+
+function renderCard(animate) {
+  var wrap = document.getElementById('card-wrap');
+  wrap.classList.remove('animate');
+  wrap.innerHTML = makeCardSVG(cards[cur]);
+  if (animate) requestAnimationFrame(function() { wrap.classList.add('animate'); });
+  document.getElementById('count').textContent = (cur + 1) + ' / ' + TOTAL;
+  document.getElementById('tap-label').textContent = cur === TOTAL - 1 ? 'tap to finish' : 'tap to next';
+}
+
+function showDone() {
+  var main = document.getElementById('main');
+  main.classList.remove('show');
+  main.style.pointerEvents = 'none';
+  setTimeout(function() { document.getElementById('done').classList.add('show'); }, 600);
+}
+
+function restart() {
+  cur = 0;
+  document.getElementById('done').classList.remove('show');
+  setTimeout(function() {
+    renderCard(false);
+    document.getElementById('main').classList.add('show');
+  }, 800);
+}
+
+document.getElementById('main').addEventListener('click', function() {
+  if (cur < TOTAL - 1) { cur++; renderCard(true); }
+  else { showDone(); }
+});
+document.getElementById('restart-btn').addEventListener('click', restart);
+
+/* 인트로 시퀀스 — 각 조각 순서대로 빙글 등장 */
+setTimeout(function() { document.getElementById('p0').classList.add('spin'); }, 200);
+setTimeout(function() { document.getElementById('p1').classList.add('spin'); }, 500);
+setTimeout(function() { document.getElementById('p2').classList.add('spin'); }, 800);
+setTimeout(function() { document.getElementById('p3').classList.add('spin'); }, 1100);
+setTimeout(function() { document.getElementById('logo-text').classList.add('show'); }, 1600);
+setTimeout(function() {
+  document.getElementById('tap-hint').classList.add('show');
+  document.getElementById('intro').addEventListener('click', function onTap() {
+    document.getElementById('intro').removeEventListener('click', onTap);
+    document.getElementById('intro').classList.add('hide');
+    setTimeout(function() {
+      document.getElementById('intro').style.display = 'none';
+      renderCard(false);
+      document.getElementById('main').classList.add('show');
+    }, 1100);
+  });
+}, 2100);
+</script>
+</body>
+</html>
